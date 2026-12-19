@@ -14,6 +14,8 @@
       --border: #e2e8f0;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --secondary-bg: #f1f5f9;
+      --secondary-hover: #e2e8f0;
       --error: #dc2626;
     }
 
@@ -103,6 +105,22 @@
       transform: scale(0.99);
     }
 
+    .btn-download {
+      margin-top: 14px;
+      background-color: var(--secondary-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .btn-download:hover {
+      background-color: var(--secondary-hover);
+    }
+
+    .btn-download.visible {
+      display: block;
+    }
+
     .error-msg {
       color: var(--error);
       font-size: 0.85rem;
@@ -154,7 +172,7 @@
       <input
         type="text"
         id="urlInput"
-        placeholder="https:drive.google.com/"
+        placeholder="https://drive.google.com/"
         autocomplete="off"
       >
       <button type="button" onclick="buatQR()">Buat QR Code</button>
@@ -165,6 +183,10 @@
     <div id="qrWrapper" class="qr-wrapper">
       <div id="qrcode"></div>
     </div>
+
+    <button id="downloadBtn" type="button" class="btn-download" onclick="downloadQR()">
+      Download Gambar (.png)
+    </button>
   </main>
 
   <script>
@@ -172,6 +194,7 @@
     const qrContainer = document.getElementById("qrcode");
     const qrWrapper = document.getElementById("qrWrapper");
     const errorMsg = document.getElementById("errorMsg");
+    const downloadBtn = document.getElementById("downloadBtn");
 
     function buatQR() {
       errorMsg.textContent = "";
@@ -185,6 +208,7 @@
       if (!link) {
         errorMsg.textContent = "Silakan masukkan URL atau teks terlebih dahulu.";
         qrWrapper.classList.remove("active");
+        downloadBtn.classList.remove("visible");
         urlInput.focus();
         return;
       }
@@ -200,6 +224,37 @@
       });
 
       qrWrapper.classList.add("active");
+      downloadBtn.classList.add("visible");
+    }
+
+    function downloadQR() {
+      const sourceCanvas = qrContainer.querySelector("canvas");
+      const sourceImg = qrContainer.querySelector("img");
+      const sourceEl = sourceCanvas || sourceImg;
+
+      if (!sourceEl) {
+        errorMsg.textContent = "Belum ada QR Code yang dapat diunduh.";
+        return;
+      }
+
+      const marginPx = 24;
+      const qrSize = sourceCanvas ? sourceCanvas.width : (sourceImg.naturalWidth || 220);
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = qrSize + marginPx * 2;
+      exportCanvas.height = qrSize + marginPx * 2;
+
+      const ctx = exportCanvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      ctx.drawImage(sourceEl, marginPx, marginPx, qrSize, qrSize);
+
+      const dataUrl = exportCanvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "qr-code.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
     urlInput.addEventListener("keydown", (event) => {
