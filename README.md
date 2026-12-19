@@ -1,4 +1,4 @@
-# Generator QR Code Lokal
+# Generator QR Code
 
 Aplikasi web sederhana, minimalis, dan responsif untuk membuat QR Code dari tautan atau teks secara instan menggunakan HTML, CSS, JavaScript, dan pustaka `qrcodejs`.
 
