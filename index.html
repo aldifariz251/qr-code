@@ -39,7 +39,7 @@
     .card {
       background: var(--card-bg);
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       padding: 32px 24px;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
@@ -60,15 +60,32 @@
       margin-bottom: 24px;
     }
 
-    .input-group {
+    .form-grid {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      text-align: left;
     }
 
-    input[type="text"] {
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-size: 0.95rem;
       color: var(--text);
       background-color: #f8fafc;
@@ -78,10 +95,19 @@
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
-    input[type="text"]:focus {
+    input:focus,
+    select:focus {
       background-color: #ffffff;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    #customSizeBox {
+      display: none;
+    }
+
+    #customSizeBox.visible {
+      display: block;
     }
 
     button {
@@ -126,6 +152,7 @@
       font-size: 0.85rem;
       margin-top: 10px;
       min-height: 1.2em;
+      text-align: center;
     }
 
     .qr-wrapper {
@@ -135,25 +162,41 @@
       border: 1px dashed var(--border);
       border-radius: 12px;
       display: none;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 10px;
     }
 
     .qr-wrapper.active {
       display: flex;
     }
 
+    #qrcode {
+      width: 220px;
+      max-width: 100%;
+    }
+
     #qrcode img,
     #qrcode canvas {
       display: block;
-      max-width: 100%;
+      width: 100% !important;
       height: auto !important;
       border-radius: 6px;
+    }
+
+    .qr-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     @media (max-width: 380px) {
       .card {
         padding: 24px 18px;
+      }
+
+      .size-row {
+        grid-template-columns: 1fr;
       }
 
       h1 {
@@ -168,13 +211,41 @@
     <h1>Generator QR Code</h1>
     <p class="subtitle">Masukkan tautan atau teks untuk membuat QR Code secara instan</p>
 
-    <div class="input-group">
-      <input
-        type="text"
-        id="urlInput"
-        placeholder="https://drive.google.com/"
-        autocomplete="off"
-      >
+    <div class="form-grid">
+      <div>
+        <label for="urlInput" class="field-label">Tautan atau Teks</label>
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="https://drive.google.com/"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="size-row">
+        <div>
+          <label for="sizePreset" class="field-label">Kualitas / Resolusi</label>
+          <select id="sizePreset" onchange="toggleCustomSize()">
+            <option value="1500" selected>HD 1500 × 1500 (Default)</option>
+            <option value="1000">1000 × 1000 px</option>
+            <option value="2000">Ultra HD 2000 × 2000 px</option>
+            <option value="custom">Custom (px)</option>
+          </select>
+        </div>
+
+        <div id="customSizeBox">
+          <label for="customSizeInput" class="field-label">Ukuran Kustom (px)</label>
+          <input
+            type="number"
+            id="customSizeInput"
+            value="1500"
+            min="200"
+            max="4000"
+            step="50"
+          >
+        </div>
+      </div>
+
       <button type="button" onclick="buatQR()">Buat QR Code</button>
     </div>
 
@@ -182,6 +253,7 @@
 
     <div id="qrWrapper" class="qr-wrapper">
       <div id="qrcode"></div>
+      <div id="qrMeta" class="qr-meta"></div>
     </div>
 
     <button id="downloadBtn" type="button" class="btn-download" onclick="downloadQR()">
@@ -191,10 +263,36 @@
 
   <script>
     const urlInput = document.getElementById("urlInput");
+    const sizePreset = document.getElementById("sizePreset");
+    const customSizeBox = document.getElementById("customSizeBox");
+    const customSizeInput = document.getElementById("customSizeInput");
     const qrContainer = document.getElementById("qrcode");
     const qrWrapper = document.getElementById("qrWrapper");
+    const qrMeta = document.getElementById("qrMeta");
     const errorMsg = document.getElementById("errorMsg");
     const downloadBtn = document.getElementById("downloadBtn");
+
+    let currentQrSize = 1500;
+
+    function toggleCustomSize() {
+      if (sizePreset.value === "custom") {
+        customSizeBox.classList.add("visible");
+        customSizeInput.focus();
+      } else {
+        customSizeBox.classList.remove("visible");
+      }
+    }
+
+    function getTargetSize() {
+      if (sizePreset.value === "custom") {
+        const val = parseInt(customSizeInput.value, 10);
+        if (Number.isNaN(val) || val < 200 || val > 4000) {
+          return null;
+        }
+        return val;
+      }
+      return parseInt(sizePreset.value, 10);
+    }
 
     function buatQR() {
       errorMsg.textContent = "";
@@ -213,15 +311,28 @@
         return;
       }
 
+      const targetSize = getTargetSize();
+      if (!targetSize) {
+        errorMsg.textContent = "Masukkan ukuran kustom antara 200 hingga 4000 piksel.";
+        customSizeInput.focus();
+        return;
+      }
+
+      currentQrSize = targetSize;
       qrContainer.innerHTML = "";
+
       new QRCode(qrContainer, {
         text: link,
-        width: 220,
-        height: 220,
+        width: targetSize,
+        height: targetSize,
         colorDark: "#0f172a",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
+
+      const marginPx = Math.max(16, Math.round(targetSize * 0.06));
+      const totalSize = targetSize + marginPx * 2;
+      qrMeta.textContent = `Resolusi QR: ${targetSize}×${targetSize} px (Total + margin: ${totalSize}×${totalSize} px)`;
 
       qrWrapper.classList.add("active");
       downloadBtn.classList.add("visible");
@@ -237,13 +348,14 @@
         return;
       }
 
-      const marginPx = 24;
-      const qrSize = sourceCanvas ? sourceCanvas.width : (sourceImg.naturalWidth || 220);
+      const qrSize = currentQrSize;
+      const marginPx = Math.max(16, Math.round(qrSize * 0.06));
       const exportCanvas = document.createElement("canvas");
       exportCanvas.width = qrSize + marginPx * 2;
       exportCanvas.height = qrSize + marginPx * 2;
 
       const ctx = exportCanvas.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
       ctx.drawImage(sourceEl, marginPx, marginPx, qrSize, qrSize);
@@ -251,7 +363,7 @@
       const dataUrl = exportCanvas.toDataURL("image/png");
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = "qr-code.png";
+      link.download = `qr-code-${exportCanvas.width}x${exportCanvas.height}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
