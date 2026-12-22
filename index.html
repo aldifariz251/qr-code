@@ -36,11 +36,19 @@
       padding: 20px;
     }
 
+    .app-container {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
     .card {
       background: var(--card-bg);
       width: 100%;
-      max-width: 440px;
-      padding: 32px 24px;
+      padding: 28px 24px;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
@@ -57,7 +65,36 @@
     .subtitle {
       font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--secondary-bg);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
     .form-grid {
@@ -68,31 +105,58 @@
     }
 
     .field-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 4px;
       display: block;
     }
 
-    .size-row {
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .size-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .size-controls.has-custom {
+      grid-template-columns: 1fr 1fr;
     }
 
     input[type="text"],
     input[type="number"],
     select {
       width: 100%;
-      padding: 11px 13px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.92rem;
       color: var(--text);
       background-color: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
       outline: none;
+      text-overflow: ellipsis;
       transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 40px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     input:focus,
@@ -102,15 +166,44 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    #customSizeBox {
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    #customSizeBox,
+    #a4OptionsBox,
+    #a4PreviewCard {
       display: none;
     }
 
-    #customSizeBox.visible {
-      display: block;
+    #customSizeBox.visible,
+    #a4OptionsBox.visible,
+    #a4PreviewCard.visible {
+      display: flex;
+      flex-direction: column;
     }
 
-    button {
+    #a4OptionsBox {
+      gap: 12px;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    button.primary-btn {
       width: 100%;
       padding: 12px 16px;
       font-size: 0.95rem;
@@ -123,20 +216,27 @@
       transition: background-color 0.2s, transform 0.1s;
     }
 
-    button:hover {
+    button.primary-btn:hover {
       background-color: var(--primary-hover);
     }
 
-    button:active {
+    button.primary-btn:active {
       transform: scale(0.99);
     }
 
     .btn-download {
-      margin-top: 14px;
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 12px;
       background-color: var(--secondary-bg);
       color: var(--text);
       border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
       display: none;
+      transition: background-color 0.2s;
     }
 
     .btn-download:hover {
@@ -156,7 +256,7 @@
     }
 
     .qr-wrapper {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 20px;
       background-color: #f8fafc;
       border: 1px dashed var(--border);
@@ -188,14 +288,66 @@
     .qr-meta {
       font-size: 0.78rem;
       color: var(--muted);
+      text-align: center;
     }
 
-    @media (max-width: 380px) {
+    /* A4 Preview Card */
+    .preview-stage {
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+
+    #a4Canvas {
+      max-width: 100%;
+      max-height: 540px;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-row .btn-download {
+      margin-top: 0;
+      display: block;
+    }
+
+    /* Mode single kolom saat A4 tidak aktif */
+    .app-container.single-mode {
+      max-width: 480px;
+      grid-template-columns: 1fr;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 820px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+    }
+
+    @media (max-width: 420px) {
       .card {
-        padding: 24px 18px;
+        padding: 22px 16px;
       }
 
-      .size-row {
+      .row-2,
+      .size-controls,
+      .size-controls.has-custom,
+      .btn-row {
         grid-template-columns: 1fr;
       }
 
@@ -207,80 +359,242 @@
 </head>
 <body>
 
-  <main class="card">
-    <h1>Generator QR Code</h1>
-    <p class="subtitle">Masukkan tautan atau teks untuk membuat QR Code secara instan</p>
+  <div id="appContainer" class="app-container single-mode">
+    <!-- PANEL KONTROL -->
+    <main class="card">
+      <h1>Generator QR Code</h1>
+      <p class="subtitle">Buat QR Code HD atau template siap cetak ukuran A4</p>
 
-    <div class="form-grid">
-      <div>
-        <label for="urlInput" class="field-label">Tautan atau Teks</label>
-        <input
-          type="text"
-          id="urlInput"
-          placeholder="https://drive.google.com/"
-          autocomplete="off"
-        >
+      <div class="mode-tabs">
+        <button type="button" id="tabStandard" class="tab-btn active" onclick="switchMode('standard')">QR Satuan</button>
+        <button type="button" id="tabA4" class="tab-btn" onclick="switchMode('a4')">Template A4</button>
       </div>
 
-      <div class="size-row">
+      <div class="form-grid">
         <div>
-          <label for="sizePreset" class="field-label">Kualitas / Resolusi</label>
-          <select id="sizePreset" onchange="toggleCustomSize()">
-            <option value="1500" selected>HD 1500 × 1500 (Default)</option>
-            <option value="1000">1000 × 1000 px</option>
-            <option value="2000">Ultra HD 2000 × 2000 px</option>
-            <option value="custom">Custom (px)</option>
-          </select>
-        </div>
-
-        <div id="customSizeBox">
-          <label for="customSizeInput" class="field-label">Ukuran Kustom (px)</label>
+          <label for="urlInput" class="field-label">Tautan atau Teks</label>
           <input
-            type="number"
-            id="customSizeInput"
-            value="1500"
-            min="200"
-            max="4000"
-            step="50"
+            type="text"
+            id="urlInput"
+            placeholder="https://aldifariz251.github.io/qr-code/"
+            autocomplete="off"
           >
         </div>
+
+        <!-- Opsi QR Satuan -->
+        <div id="standardOptionsBox" class="size-controls">
+          <div>
+            <label for="sizePreset" class="field-label">Kualitas / Resolusi</label>
+            <select id="sizePreset" onchange="toggleCustomSize()">
+              <option value="1500" selected>HD 1500 × 1500 (Default)</option>
+              <option value="1000">1000 × 1000 px</option>
+              <option value="2000">Ultra HD 2000 × 2000 px</option>
+              <option value="custom">Custom (px)</option>
+            </select>
+          </div>
+
+          <div id="customSizeBox">
+            <label for="customSizeInput" class="field-label">Ukuran Kustom (px)</label>
+            <input
+              type="number"
+              id="customSizeInput"
+              value="1500"
+              min="200"
+              max="4000"
+              step="50"
+            >
+          </div>
+        </div>
+
+        <!-- Opsi Template A4 -->
+        <div id="a4OptionsBox">
+          <div class="row-2">
+            <div>
+              <label for="a4Orientation" class="field-label">Orientasi Kertas</label>
+              <select id="a4Orientation" onchange="updateA4IfReady()">
+                <option value="portrait" selected>Portrait (Tegak)</option>
+                <option value="landscape">Landscape (Mendatar)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="a4Layout" class="field-label">Susunan Layout</label>
+              <select id="a4Layout" onchange="updateA4IfReady()">
+                <option value="1x1" selected>1 × 1 (Poster Penuh)</option>
+                <option value="1x2">1 × 2 (2 Kartu)</option>
+                <option value="2x2">2 × 2 (4 Kartu)</option>
+                <option value="2x3">2 × 3 (6 Kartu)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="a4Title" class="field-label">Judul Utama</label>
+            <input type="text" id="a4Title" placeholder="Contoh: Scan untuk Membuka Materi" value="Scan QR Code" oninput="updateA4IfReady()">
+          </div>
+
+          <div>
+            <label for="a4Subtitle" class="field-label">Subjudul / Deskripsi Singkat</label>
+            <input type="text" id="a4Subtitle" placeholder="Contoh: Arahkan kamera HP Anda ke kode di bawah" value="Arahkan kamera ponsel Anda ke kode di bawah" oninput="updateA4IfReady()">
+          </div>
+
+          <div>
+            <label for="a4Footer" class="field-label">Teks Footer (Opsional)</label>
+            <input type="text" id="a4Footer" placeholder="Contoh: https://aldifariz251.github.io/qr-code/" oninput="updateA4IfReady()">
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="a4BgColor" class="field-label">Warna Latar</label>
+              <input type="color" id="a4BgColor" value="#ffffff" oninput="updateA4IfReady()">
+            </div>
+            <div>
+              <label for="a4AccentColor" class="field-label">Warna Aksen / Teks</label>
+              <input type="color" id="a4AccentColor" value="#0f172a" oninput="updateA4IfReady()">
+            </div>
+          </div>
+
+          <div>
+            <label for="a4QrScale" class="field-label">Skala Ukuran QR: <span id="qrScaleLabel">62%</span></label>
+            <input type="range" id="a4QrScale" min="35" max="80" value="62" oninput="handleRangeChange()">
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="a4ShowBorder" checked onchange="updateA4IfReady()">
+            <span>Tampilkan garis tepi / bingkai kartu</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="a4ShowUrl" checked onchange="updateA4IfReady()">
+            <span>Tampilkan tautan asli di bawah QR</span>
+          </label>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="buatQR()">Buat QR Code</button>
       </div>
 
-      <button type="button" onclick="buatQR()">Buat QR Code</button>
-    </div>
+      <div id="errorMsg" class="error-msg"></div>
 
-    <div id="errorMsg" class="error-msg"></div>
+      <!-- Pratinjau Mode Standar -->
+      <div id="qrWrapper" class="qr-wrapper">
+        <div id="qrcode"></div>
+        <div id="qrMeta" class="qr-meta"></div>
+      </div>
 
-    <div id="qrWrapper" class="qr-wrapper">
-      <div id="qrcode"></div>
-      <div id="qrMeta" class="qr-meta"></div>
-    </div>
+      <button id="downloadBtn" type="button" class="btn-download" onclick="downloadQR()">
+        Download Gambar (.png)
+      </button>
+    </main>
 
-    <button id="downloadBtn" type="button" class="btn-download" onclick="downloadQR()">
-      Download Gambar (.png)
-    </button>
-  </main>
+    <!-- PANEL PREVIEW A4 -->
+    <section id="a4PreviewCard" class="card">
+      <h1>Pratinjau Lembar A4</h1>
+      <p id="a4Meta" class="subtitle">Resolusi cetak 300 DPI (2480 × 3508 px)</p>
+
+      <div class="preview-stage">
+        <canvas id="a4Canvas" width="2480" height="3508"></canvas>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="primary-btn" onclick="downloadA4()">
+          Download A4 (.png)
+        </button>
+        <button type="button" class="btn-download" onclick="printA4()">
+          Cetak Langsung (.pdf)
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Container tersembunyi khusus sumber QR untuk kanvas A4 -->
+  <div id="hiddenQrSource" style="display:none;"></div>
 
   <script>
+    const appContainer = document.getElementById("appContainer");
+    const tabStandard = document.getElementById("tabStandard");
+    const tabA4 = document.getElementById("tabA4");
+    const standardOptionsBox = document.getElementById("standardOptionsBox");
+    const a4OptionsBox = document.getElementById("a4OptionsBox");
+    const a4PreviewCard = document.getElementById("a4PreviewCard");
+
     const urlInput = document.getElementById("urlInput");
     const sizePreset = document.getElementById("sizePreset");
     const customSizeBox = document.getElementById("customSizeBox");
     const customSizeInput = document.getElementById("customSizeInput");
     const qrContainer = document.getElementById("qrcode");
+    const hiddenQrSource = document.getElementById("hiddenQrSource");
     const qrWrapper = document.getElementById("qrWrapper");
     const qrMeta = document.getElementById("qrMeta");
     const errorMsg = document.getElementById("errorMsg");
     const downloadBtn = document.getElementById("downloadBtn");
 
+    // Elemen A4
+    const a4Canvas = document.getElementById("a4Canvas");
+    const a4Meta = document.getElementById("a4Meta");
+    const a4Orientation = document.getElementById("a4Orientation");
+    const a4Layout = document.getElementById("a4Layout");
+    const a4Title = document.getElementById("a4Title");
+    const a4Subtitle = document.getElementById("a4Subtitle");
+    const a4Footer = document.getElementById("a4Footer");
+    const a4BgColor = document.getElementById("a4BgColor");
+    const a4AccentColor = document.getElementById("a4AccentColor");
+    const a4QrScale = document.getElementById("a4QrScale");
+    const qrScaleLabel = document.getElementById("qrScaleLabel");
+    const a4ShowBorder = document.getElementById("a4ShowBorder");
+    const a4ShowUrl = document.getElementById("a4ShowUrl");
+
+    let currentMode = "standard";
     let currentQrSize = 1500;
+    let lastGeneratedLink = "";
+
+    function switchMode(mode) {
+      currentMode = mode;
+      errorMsg.textContent = "";
+
+      if (mode === "a4") {
+        tabA4.classList.add("active");
+        tabStandard.classList.remove("active");
+        standardOptionsBox.style.display = "none";
+        a4OptionsBox.classList.add("visible");
+        qrWrapper.classList.remove("active");
+        downloadBtn.classList.remove("visible");
+        appContainer.classList.remove("single-mode");
+        a4PreviewCard.classList.add("visible");
+
+        if (lastGeneratedLink || urlInput.value.trim()) {
+          buatQR();
+        } else {
+          drawA4Placeholder();
+        }
+      } else {
+        tabStandard.classList.add("active");
+        tabA4.classList.remove("active");
+        standardOptionsBox.style.display = "";
+        a4OptionsBox.classList.remove("visible");
+        appContainer.classList.add("single-mode");
+        a4PreviewCard.classList.remove("visible");
+
+        if (lastGeneratedLink) {
+          qrWrapper.classList.add("active");
+          downloadBtn.classList.add("visible");
+        }
+      }
+    }
 
     function toggleCustomSize() {
       if (sizePreset.value === "custom") {
+        standardOptionsBox.classList.add("has-custom");
         customSizeBox.classList.add("visible");
         customSizeInput.focus();
       } else {
+        standardOptionsBox.classList.remove("has-custom");
         customSizeBox.classList.remove("visible");
       }
+    }
+
+    function handleRangeChange() {
+      qrScaleLabel.textContent = `${a4QrScale.value}%`;
+      updateA4IfReady();
     }
 
     function getTargetSize() {
@@ -311,31 +625,204 @@
         return;
       }
 
-      const targetSize = getTargetSize();
-      if (!targetSize) {
-        errorMsg.textContent = "Masukkan ukuran kustom antara 200 hingga 4000 piksel.";
-        customSizeInput.focus();
-        return;
+      lastGeneratedLink = link;
+
+      if (currentMode === "standard") {
+        const targetSize = getTargetSize();
+        if (!targetSize) {
+          errorMsg.textContent = "Masukkan ukuran kustom antara 200 hingga 4000 piksel.";
+          customSizeInput.focus();
+          return;
+        }
+
+        currentQrSize = targetSize;
+        qrContainer.innerHTML = "";
+
+        new QRCode(qrContainer, {
+          text: link,
+          width: targetSize,
+          height: targetSize,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
+        const marginPx = Math.max(16, Math.round(targetSize * 0.06));
+        const totalSize = targetSize + marginPx * 2;
+        qrMeta.textContent = `Resolusi QR: ${targetSize}×${targetSize} px (Total + margin: ${totalSize}×${totalSize} px)`;
+
+        qrWrapper.classList.add("active");
+        downloadBtn.classList.add("visible");
+      } else {
+        renderA4Template(link);
       }
+    }
 
-      currentQrSize = targetSize;
-      qrContainer.innerHTML = "";
+    function updateA4IfReady() {
+      if (currentMode === "a4" && lastGeneratedLink) {
+        renderA4Template(lastGeneratedLink);
+      }
+    }
 
-      new QRCode(qrContainer, {
+    function drawA4Placeholder() {
+      const isPortrait = a4Orientation.value === "portrait";
+      a4Canvas.width = isPortrait ? 2480 : 3508;
+      a4Canvas.height = isPortrait ? 3508 : 2480;
+      const ctx = a4Canvas.getContext("2d");
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, a4Canvas.width, a4Canvas.height);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 68px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Masukkan tautan lalu klik 'Buat QR Code'", a4Canvas.width / 2, a4Canvas.height / 2);
+      a4Meta.textContent = `Resolusi cetak 300 DPI (${a4Canvas.width} × ${a4Canvas.height} px)`;
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      if (!text) return y;
+      const words = text.split(" ");
+      let line = "";
+      let currentY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + " ";
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) {
+        ctx.fillText(line.trim(), x, currentY);
+      }
+      return currentY;
+    }
+
+    function renderA4Template(link) {
+      const isPortrait = a4Orientation.value === "portrait";
+      const pageW = isPortrait ? 2480 : 3508;
+      const pageH = isPortrait ? 3508 : 2480;
+
+      a4Canvas.width = pageW;
+      a4Canvas.height = pageH;
+      a4Meta.textContent = `Resolusi cetak 300 DPI (${pageW} × ${pageH} px)`;
+
+      const [cols, rows] = a4Layout.value.split("x").map(Number);
+      const bg = a4BgColor.value;
+      const accent = a4AccentColor.value;
+      const titleText = a4Title.value.trim();
+      const subtitleText = a4Subtitle.value.trim();
+      const footerText = a4Footer.value.trim();
+      const qrScaleRatio = parseInt(a4QrScale.value, 10) / 100;
+      const showBorder = a4ShowBorder.checked;
+      const showUrl = a4ShowUrl.checked;
+
+      // Buat QR sumber beresolusi tinggi
+      hiddenQrSource.innerHTML = "";
+      new QRCode(hiddenQrSource, {
         text: link,
-        width: targetSize,
-        height: targetSize,
-        colorDark: "#0f172a",
+        width: 1400,
+        height: 1400,
+        colorDark: accent,
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
 
-      const marginPx = Math.max(16, Math.round(targetSize * 0.06));
-      const totalSize = targetSize + marginPx * 2;
-      qrMeta.textContent = `Resolusi QR: ${targetSize}×${targetSize} px (Total + margin: ${totalSize}×${totalSize} px)`;
+      const qrEl = hiddenQrSource.querySelector("canvas") || hiddenQrSource.querySelector("img");
+      if (!qrEl) return;
 
-      qrWrapper.classList.add("active");
-      downloadBtn.classList.add("visible");
+      const ctx = a4Canvas.getContext("2d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, pageW, pageH);
+
+      const pagePadding = 120;
+      const gap = cols > 1 || rows > 1 ? 70 : 0;
+      const cellW = (pageW - pagePadding * 2 - gap * (cols - 1)) / cols;
+      const cellH = (pageH - pagePadding * 2 - gap * (rows - 1)) / rows;
+      const minCell = Math.min(cellW, cellH);
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = pagePadding + c * (cellW + gap);
+          const y = pagePadding + r * (cellH + gap);
+          const centerX = x + cellW / 2;
+
+          // Bingkai kartu
+          if (showBorder) {
+            ctx.save();
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = Math.max(4, minCell * 0.004);
+            const radius = Math.min(50, minCell * 0.03);
+            ctx.beginPath();
+            ctx.roundRect(x, y, cellW, cellH, radius);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          const innerPad = minCell * 0.08;
+          const contentMaxW = cellW - innerPad * 2;
+          const titleFontSize = Math.round(minCell * 0.055);
+          const subFontSize = Math.round(minCell * 0.028);
+          const smallFontSize = Math.round(minCell * 0.022);
+
+          // Hitung ukuran QR agar tidak menabrak teks
+          const maxQrByHeight = cellH * (rows === 1 && cols === 1 ? 0.56 : 0.48);
+          const qrSize = Math.min(minCell * qrScaleRatio, maxQrByHeight);
+          const qrMargin = Math.round(qrSize * 0.06);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = accent;
+
+          // Posisi vertikal dinamis
+          let cursorY = y + innerPad + titleFontSize;
+          if (titleText) {
+            ctx.font = `700 ${titleFontSize}px system-ui, -apple-system, sans-serif`;
+            cursorY = wrapText(ctx, titleText, centerX, cursorY, contentMaxW, titleFontSize * 1.18);
+            cursorY += subFontSize * 2.5;
+          }
+
+          if (subtitleText) {
+            ctx.fillStyle = "#475569";
+            ctx.font = `400 ${subFontSize}px system-ui, -apple-system, sans-serif`;
+            cursorY = wrapText(ctx, subtitleText, centerX, cursorY, contentMaxW, subFontSize * 1.3);
+          }
+
+          // Gambar kotak putih (quiet zone) + QR di tengah ruang tersisa
+          const bottomReserve = (showUrl ? smallFontSize * 2 : 0) + (footerText ? smallFontSize * 2 : 0) + innerPad;
+          const availableMiddleH = (y + cellH - bottomReserve) - cursorY;
+          const qrY = cursorY + Math.max(20, (availableMiddleH - (qrSize + qrMargin * 2)) / 2);
+          const qrX = centerX - (qrSize + qrMargin * 2) / 2;
+
+          ctx.save();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(qrX, qrY, qrSize + qrMargin * 2, qrSize + qrMargin * 2, Math.round(qrSize * 0.03));
+          ctx.fill();
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(qrEl, qrX + qrMargin, qrY + qrMargin, qrSize, qrSize);
+          ctx.restore();
+
+          // Teks tautan & footer di bawah
+          let bottomY = y + cellH - innerPad;
+          if (footerText) {
+            ctx.fillStyle = accent;
+            ctx.font = `600 ${smallFontSize}px system-ui, -apple-system, sans-serif`;
+            ctx.fillText(footerText, centerX, bottomY, contentMaxW);
+            bottomY -= smallFontSize * 1.5;
+          }
+
+          if (showUrl) {
+            ctx.fillStyle = "#64748b";
+            ctx.font = `400 ${Math.round(smallFontSize * 0.9)}px system-ui, -apple-system, sans-serif`;
+            ctx.fillText(link, centerX, bottomY, contentMaxW);
+          }
+        }
+      }
     }
 
     function downloadQR() {
@@ -367,6 +854,69 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    }
+
+    function downloadA4() {
+      if (!lastGeneratedLink) {
+        errorMsg.textContent = "Silakan buat QR Code terlebih dahulu.";
+        return;
+      }
+      const dataUrl = a4Canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = `qr-a4-${a4Orientation.value}-${a4Layout.value}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function printA4() {
+      if (!lastGeneratedLink) {
+        errorMsg.textContent = "Silakan buat QR Code terlebih dahulu.";
+        return;
+      }
+      const dataUrl = a4Canvas.toDataURL("image/png");
+      const printWin = window.open("", "_blank");
+      if (!printWin) return;
+      printWin.document.write(`
+        <html>
+          <head>
+            <title>Cetak QR Code A4</title>
+            <style>
+              @page {
+                size: A4 ${a4Orientation.value};
+                margin: 0;
+              }
+              html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+              }
+              body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              }
+              img {
+                display: block;
+                max-width: 100%;
+                max-height: 100%;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                page-break-inside: avoid;
+                break-inside: avoid;
+              }
+            </style>
+          </head>
+          <body>
+            <img src="${dataUrl}" onload="setTimeout(() => { window.print(); window.close(); }, 100);" />
+          </body>
+        </html>
+      `);
+      printWin.document.close();
     }
 
     urlInput.addEventListener("keydown", (event) => {
