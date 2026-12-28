@@ -677,6 +677,7 @@
     let lastGeneratedLink = "";
     let qrSourceElement = null;
     let svgPlaceholderImg = null;
+    const clientShortCache = new Map();
 
     function getTodayIndonesianDateText() {
       const formatted = new Intl.DateTimeFormat("id-ID", {
@@ -835,6 +836,12 @@
         urlInput.focus();
         return;
       }
+      if (clientShortCache.has(rawUrl)) {
+        urlInput.value = clientShortCache.get(rawUrl);
+        statusMsg.textContent = `Tautan (dari cache): ${urlInput.value}`;
+        buatQR();
+        return;
+      }
 
       shortenBtn.disabled = true;
       statusMsg.textContent = "Memperpendek tautan melalui /api/shorten...";
@@ -846,7 +853,8 @@
         if (!res.ok || !data.shortUrl) {
           throw new Error(data.error || "Gagal memperpendek tautan.");
         }
-
+        
+        clientShortCache.set(rawUrl, data.shortUrl);
         urlInput.value = data.shortUrl;
         statusMsg.textContent = `Tautan diperpendek: ${data.shortUrl}`;
         buatQR();
