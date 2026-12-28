@@ -6,6 +6,10 @@
   <title>Generator QR Code &amp; Template A4 Interaktif</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
+    html {
+      font-size: 14px; /* Coba 13.5px - 14.5px sesuai selera */
+    }
+
     :root {
       --bg: #f4f6f9;
       --card-bg: #ffffff;
@@ -39,23 +43,23 @@
 
     .app-container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 980px;
       display: grid;
-      grid-template-columns: 440px 1fr;
-      gap: 20px;
+      grid-template-columns: 390px 1fr;
+      gap: 16px;
       align-items: start;
     }
 
     .app-container.single-mode {
-      max-width: 480px;
+      max-width: 420px;
       grid-template-columns: 1fr;
     }
 
     .card {
       background: var(--card-bg);
       width: 100%;
-      padding: 26px 22px;
-      border-radius: 16px;
+      padding: 20px 18px;
+      border-radius: 14px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
       text-align: center;
@@ -442,7 +446,7 @@
 
     #a4Canvas {
       max-width: 100%;
-      max-height: 620px;
+      max-height: 520px;
       width: auto;
       height: auto;
       border-radius: 4px;
@@ -629,7 +633,7 @@
           Download A4 (.png)
         </button>
         <button type="button" class="btn-download" onclick="printA4()">
-          Cetak Langsung
+          Cetak Langsung (.pdf)
         </button>
       </div>
     </section>
